@@ -1,9 +1,37 @@
 The point of the language vocabulary is to give you every command that exists.
 
 Table of contents:
-1. Vanilla commands
+1. [Vanilla Commands](https://github.com/Keheck/MinecraftDatapackCreator/wiki/Language-reference:-vocabulary#Vanilla-commands)
 
+1.1. [Run a vanilla command](https://github.com/Keheck/MinecraftDatapackCreator/wiki/Language-reference:-vocabulary#Run-a-vanilla-command)
 
+2. [Variables](https://github.com/Keheck/MinecraftDatapackCreator/wiki/Language-reference:-vocabulary#Variables)
+
+2.1. [Creating a variable](https://github.com/Keheck/MinecraftDatapackCreator/wiki/Language-reference:-vocabulary#Creating-a-variable)
+
+2.2. [Variable operations](https://github.com/Keheck/MinecraftDatapackCreator/wiki/Language-reference:-vocabulary#Variable-operations)
+
+3. [Functions](https://github.com/Keheck/MinecraftDatapackCreator/wiki/Language-reference:-vocabulary#Functions)
+
+3.1. [Running a single function](https://github.com/Keheck/MinecraftDatapackCreator/wiki/Language-reference:-vocabulary#Running-a-single-function)
+
+3.2. [Running a function alias](https://github.com/Keheck/MinecraftDatapackCreator/wiki/Language-reference:-vocabulary#Running-a-function-alias)
+
+4. [Block variables](https://github.com/Keheck/MinecraftDatapackCreator/wiki/Language-reference:-vocabulary#Block-variables)
+
+4.1. [Creating a block variable](https://github.com/Keheck/MinecraftDatapackCreator/wiki/Language-reference:-vocabulary#Creating-a-block-variable)
+
+4.2. [Setting the block type](https://github.com/Keheck/MinecraftDatapackCreator/wiki/Language-reference:-vocabulary#Setting-the-block-type)
+
+4.3. [Appending and prepending a value to an array](https://github.com/Keheck/MinecraftDatapackCreator/wiki/Language-reference:-vocabulary#Appending-and-prepending-a-value-to-an-array)
+
+4.4. [Inserting a value into an array](https://github.com/Keheck/MinecraftDatapackCreator/wiki/Language-reference:-vocabulary#Inserting-a-value-into-an-array)
+
+5. [If/Unless Statements](https://github.com/Keheck/MinecraftDatapackCreator/wiki/Language-reference:-vocabulary#ifunless-statements)
+
+5.1. [Testing variable values](https://github.com/Keheck/MinecraftDatapackCreator/wiki/Language-reference:-vocabulary#Testing-variable-values)
+
+5.2. [Testing block variables](https://github.com/Keheck/MinecraftDatapackCreator/wiki/Language-reference:-vocabulary#Testing-block-variables)
 # Vanilla commands
 A vanilla command is a command that is executable in Minecraft
 ## Run a vanilla command
@@ -131,7 +159,7 @@ Note 2: Inserting means that 1 is added to all indices at the given index and al
 If/Unless statements are control structures that execute the corresponding instructions if/unless, and only if/unless, the given condition is met. An If statements executes its instructions when the condition is true, an unless statement executes its instructions when the condition is false
 ## Testing variable values
 
-`if/unless([variable1][operation][value/variable2]`
+`if/unless([variable1][operation][value/variable2])`
 
 `variable1`: the left side of the condition
 
@@ -155,3 +183,15 @@ Note: all statements that need to execute when the if/unless condition is met ne
         var: foo = 69
         blk: a = 2, 4, 6
     }
+## Testing block variables
+`if/unless([block]=§[blockID][state]{nbt}§)`
+
+`block`: The name of the block variable
+
+`blockID`: expected block id
+
+`state`: the expected blockstate (can be omited)
+
+`nbt`: the expected nbt data (can be omited)
+
+Example: `if(foo=§furnace§[facing=north]{CookTime:42}`
