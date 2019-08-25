@@ -138,7 +138,7 @@ example 1: `blk: foo.bar -> 42`
 
 example 2: `blk: foo.bar[0].arr <- {"hello":"world"}`
 
-Note: If the appended value is in nbt/json format, keys **must** be written in quoutes as well.
+Note: If the appended value is in nbt/json format, keys **must** be written in quoutes as well. Also, numbers can't have identifiers, i.e. "s", "L", "f" or "d", since they are not valid in json.
 ## Inserting a value into an array
 `blk: [name][path][index]+=[value]`
 
@@ -152,7 +152,7 @@ Note: If the appended value is in nbt/json format, keys **must** be written in q
 
 example: `blk: foo.arr[2] += 42`
 
-Note 1: If the appended value is in nbt/json format, keys **must** be written in quoutes as well.
+Note 1: If the appended value is in nbt/json format, keys **must** be written in quoutes as well. Also, numbers can't have identifiers, i.e. "s", "L", "f" or "d", since they are not valid in json.
 
 Note 2: Inserting means that 1 is added to all indices at the given index and all following ones and then the value is inserted into the index
 # if/unless statements
