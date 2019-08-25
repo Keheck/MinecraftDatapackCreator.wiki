@@ -1,24 +1,25 @@
-Are you new? Did you forget how a certain command went? I can help you with that!
+The point of the language vocabulary is to give you every command that exists.
+
+Table of contents:
+1. Vanilla commands
+
 
 # Vanilla commands
+A vanilla command is a command that is executable in Minecraft
 ## Run a vanilla command
 `run: [command]`
 
 example: `run: setblock 1 2 3 minecraft:stone`
 
 # Variables
-
 Variables hold numerical values to be used for later on. In Minecraft, these varibles are represented by scoreboard values.
 
 Note: Since there is no way of knowing how the datapack will work, it can't do any variable checks (e.g. if it was declared or not)
-
 ## Creating a variable
 `var: [name] = [value]`
 
-example 1: `var: foo = 42`
-
+example: `var: foo = 42`
 ## Variable operations
-
 `var: [name1] [operation] [name2]`
 
 `name1`: the name of the first operand
@@ -46,9 +47,7 @@ Note: performing operations with numbers are currently **not** possible. To work
 
 # Functions
 Functions are the core element of datapacks. They are a file with a list of commands that are all executed in one tick
-
 ## Running a single function
-
 `fnc: [namespace]->[name]`
 
 `namespace`: The namespace the function is in (can be in a different datapack as well)
@@ -56,9 +55,7 @@ Functions are the core element of datapacks. They are a file with a list of comm
 `name`: The name of the function
 
 example: `fnc: foo->bar`
-
 ## Running a function alias
-
 `fnc: [namespace]?[alias]`
 
 `namespace`: The namespace the alias is in
@@ -66,14 +63,11 @@ example: `fnc: foo->bar`
 `alias`: the json file holding all the function names
 
 example: `fnc: foo?bar`
-
 # Block variables
 Block variables are used to hold coordinates of a position representing a block in minecraft.
 
 Note: block variables are only accessible in the function they were declared in.
-
 ## Creating a block variable
-
 `blk: [name] = [x],[y],[z]`
 
 `name`: the name of the variable (can already be declared)
@@ -81,9 +75,7 @@ Note: block variables are only accessible in the function they were declared in.
 `x/y/z`: the coordinates
 
 example: `blk: foo = 420, 69, 42`
-
 ## Setting the block type
-
 `blk: [name].type=§[blockID]§[state]{nbt}`
 
 `name`: the name of the variable
@@ -101,3 +93,65 @@ example: `blk: foo = 420, 69, 42`
 example 1: `blk: foo.type = §furnace§[facing=north]{"BurnTime":42}`
 
 example 2: `blk: foo.type = $stone§`
+## Appending and prepending a value to an array
+`blk: [name][path][operation][value]`
+
+`name`: The block variable
+
+`path`: The nbt path
+
+`operation`: One of these options
+1. `->`: Appends a value
+2. `<-`: Prepend a value
+
+`value`: The value to append
+
+example 1: `blk: foo.bar -> 42`
+
+example 2: `blk: foo.bar[0].arr <- {"hello":"world"}`
+
+Note: If the appended value is in nbt/json format, keys **must** be written in quoutes as well.
+## Inserting a value into an array
+`blk: [name][path][index]+=[value]`
+
+`name`: The block variable
+
+`path`: The path to the array
+
+`index`: The index to insert into
+
+`value`: The value to append
+
+example: `blk: foo.arr[2] += 42`
+
+Note 1: If the appended value is in nbt/json format, keys **must** be written in quoutes as well.
+
+Note 2: Inserting means that 1 is added to all indices at the given index and all following ones and then the value is inserted into the index
+# if/unless statements
+If/Unless statements are control structures that execute the corresponding instructions if/unless, and only if/unless, the given condition is met. An If statements executes its instructions when the condition is true, an unless statement executes its instructions when the condition is false
+## Testing variable values
+
+`if/unless([variable1][operation][value/variable2]`
+
+`variable1`: the left side of the condition
+
+`operation`: One of the given options
+1. `=`: equality; is true when the given values are equal
+2. `>=`: greater than or equal; is true when the left side is greater than or equal to the right value
+3. `<=`: less than or equal; is true when the left side is less than or equal to the right value
+4. `<`: less than; is true when the left side is less than the right side
+5. `>`: greater than; is true when the left side is greater than the right side
+
+`variable2`: the left side of the condition
+
+`value`: a numerical value
+
+Example: `if(foo = 42)`
+
+Note: all statements that need to execute when the if/unless condition is met need to be in curley bracets:
+
+    if(foo = 42)
+    {
+        var: foo = 69
+        blk: a = 2, 4, 6
+    }
