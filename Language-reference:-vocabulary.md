@@ -32,6 +32,8 @@ Table of contents:
 5.1. [Testing variable values](https://github.com/Keheck/MinecraftDatapackCreator/wiki/Language-reference:-vocabulary#Testing-variable-values)
 
 5.2. [Testing block variables](https://github.com/Keheck/MinecraftDatapackCreator/wiki/Language-reference:-vocabulary#Testing-block-variables)
+
+6. [Tips and tricks](https://github.com/Keheck/MinecraftDatapackCreator/wiki/Language-reference:-vocabulary#testing-block-variables)
 # Vanilla commands
 A vanilla command is a command that is executable in Minecraft
 ## Run a vanilla command
