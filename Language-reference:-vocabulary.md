@@ -195,3 +195,6 @@ Note: all statements that need to execute when the if/unless condition is met ne
 `nbt`: the expected nbt data (can be omited)
 
 Example: `if(foo=§furnace§[facing=north]{CookTime:42}`
+
+#Tips and tricks
+1. To access variables via the "run" command, you need to reference the scoreboard "vars" (ex. "run: scoreboard players set foo vars 42
