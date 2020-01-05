@@ -42,9 +42,9 @@ A vanilla command is a command that is executable in Minecraft
 example: `run: setblock 1 2 3 minecraft:stone`
 
 # Variables
-Variables hold numerical values to be used for later on. In Minecraft, these varibles are represented by scoreboard values.
+Variables hold numerical values to be used for later on. In Minecraft, these variables are represented by scoreboard values.
 
-Note: Since there is no way of knowing how the datapack will work, it can't do any variable checks (e.g. if it was declared or not)
+Note: Since there is no way of knowing how the data pack will work, it can't do any variable checks (e.g. if it was declared or not)
 ## Creating a variable
 `var: [name] = [value]`
 
@@ -57,7 +57,7 @@ example: `var: foo = 42`
 `name2`: the name of the second operand
 
 `operation`: one of the following operations:
-1. `=`: assignment; assigns the value of the second opereand to the value of the first operand
+1. `=`: assignment; assigns the value of the second operand to the value of the first operand
 2. `+=`: addition; adds the value of the second operand to the value of the first operand
 3. `-=`: subtraction; subtracts the value of the second operand from the value of the first operand
 4. `*=`: multiplication; multiplies the value of the first operand with the value of the second operand
@@ -76,11 +76,11 @@ Note: performing operations with numbers are currently **not** possible. To work
 `var: foo *= const`
 
 # Functions
-Functions are the core element of datapacks. They are a file with a list of commands that are all executed in one tick
+Functions are the core element of data packs. They are a file with a list of commands that are all executed in one tick
 ## Running a single function
 `fnc: [namespace]->[name]`
 
-`namespace`: The namespace the function is in (can be in a different datapack as well)
+`namespace`: The namespace the function is in (can be in a different data pack.  as well)
 
 `name`: The name of the function
 
@@ -90,11 +90,11 @@ example: `fnc: foo->bar`
 
 `namespace`: The namespace the alias is in
 
-`alias`: the json file holding all the function names
+`alias`: the JSON file holding all the function names
 
 example: `fnc: foo?bar`
 # Block variables
-Block variables are used to hold coordinates of a position representing a block in minecraft.
+Block variables are used to hold coordinates of a position representing a block in Minecraft.
 
 Note: block variables are only accessible in the function they were declared in.
 ## Creating a block variable
@@ -112,17 +112,17 @@ example: `blk: foo = 420, 69, 42`
 
 `blockID`: a valid block id (just the id, no prefix. will be fixed in the next update)
 
-`state`: a blockstate (1)
+`state`: a block state (1)
 
 `nbt`: the nbt data of the block (1)(2)
 
 (1) can be omitted 
 
-(2) has to be in json format (keys in quotes)
+(2) has to be in JSON format (keys in quotes)
 
 example 1: `blk: foo.type = §furnace§[facing=north]{"BurnTime":42}`
 
-example 2: `blk: foo.type = $stone§`
+example 2: `blk: foo.type = §stone§`
 ## Appending and prepending a value to an array
 `blk: [name][path][operation][value]`
 
@@ -154,11 +154,11 @@ Note: If the appended value is in nbt/json format, keys **must** be written in q
 
 example: `blk: foo.arr[2] += 42`
 
-Note 1: If the appended value is in nbt/json format, keys **must** be written in quoutes as well. Also, numbers can't have identifiers, i.e. "s", "L", "f" or "d", since they are not valid in json.
+Note 1: If the appended value is in nbt/JSON format, keys **must** be written in quotes as well. Also, numbers can't have identifiers, i.e. "s", "L", "f" or "d", since they are not valid in JSON.
 
 Note 2: Inserting means that 1 is added to all indices at the given index and all following ones and then the value is inserted into the index
 # if/unless statements
-If/Unless statements are control structures that execute the corresponding instructions if/unless, and only if/unless, the given condition is met. An If statements executes its instructions when the condition is true, an unless statement executes its instructions when the condition is false
+If/Unless statements are control structures that execute the corresponding instructions if/unless, and only if/unless, the given condition is met. An If statements executes its instructions when the condition is true, and an unless statement executes its instructions when the condition is false
 ## Testing variable values
 
 `if/unless([variable1][operation][value/variable2])`
@@ -178,7 +178,7 @@ If/Unless statements are control structures that execute the corresponding instr
 
 Example: `if(foo = 42)`
 
-Note: all statements that need to execute when the if/unless condition is met need to be in curley bracets:
+Note: all statements that need to execute when the if/unless condition is met need to be in curly brackets:
 
     if(foo = 42)
     {
@@ -192,9 +192,9 @@ Note: all statements that need to execute when the if/unless condition is met ne
 
 `blockID`: expected block id
 
-`state`: the expected blockstate (can be omited)
+`state`: the expected block state (can be omitted)
 
-`nbt`: the expected nbt data (can be omited)
+`nbt`: the expected nbt data (can be omitted)
 
 Example: `if(foo=§furnace§[facing=north]{CookTime:42}`
 
