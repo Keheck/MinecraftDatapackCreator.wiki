@@ -80,7 +80,7 @@ Functions are the core element of data packs. They are a file with a list of com
 ## Running a single function
 `fnc: [namespace]->[name]`
 
-`namespace`: The namespace the function is in (can be in a different data pack.  as well)
+`namespace`: The namespace the function is in (can be in a different data pack as well)
 
 `name`: The name of the function
 
@@ -158,7 +158,7 @@ Note 1: If the appended value is in nbt/JSON format, keys **must** be written in
 
 Note 2: Inserting means that 1 is added to all indices at the given index and all following ones and then the value is inserted into the index
 # if/unless statements
-If/Unless statements are control structures that execute the corresponding instructions if/unless, and only if/unless, the given condition is met. An If statements executes its instructions when the condition is true, and an unless statement executes its instructions when the condition is false
+If/Unless statements are control structures that execute the corresponding instructions if/unless, and only if/unless, the given condition is met. An "If" statement executes its instructions when the condition is true, and an "Unless" statement executes its instructions when the condition is false
 ## Testing variable values
 
 `if/unless([variable1][operation][value/variable2])`
@@ -178,7 +178,7 @@ If/Unless statements are control structures that execute the corresponding instr
 
 Example: `if(foo = 42)`
 
-Note: all statements that need to execute when the if/unless condition is met need to be in curly brackets:
+Note: all statements that need to execute when the "if/unless" condition is met need to be in curly brackets:
 
     if(foo = 42)
     {
